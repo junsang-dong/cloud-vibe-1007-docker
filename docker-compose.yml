@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  vibecoding-todo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: vibecoding-todo:1.0
+    container_name: vibecoding-todo
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    
+    # 리소스 제한
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+    
+    # 헬스체크
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    
+    # 환경 변수 (필요시)
+    environment:
+      - TZ=Asia/Seoul
+    
+    # 라벨
+    labels:
+      - "com.vibecoding.app=todo"
+      - "com.vibecoding.version=1.0"
+      - "com.vibecoding.description=VibeCoding ToDo List Web Application"
+    
+    # 로깅 설정
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+# 네트워크 (선택사항)
+networks:
+  default:
+    name: vibecoding-network
+    driver: bridge
+
