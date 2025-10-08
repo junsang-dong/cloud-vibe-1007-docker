@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="간단하고 세련된 ToDo List 웹앱">
+    <title>VibeCoding ToDo List</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1>
+                <svg class="logo-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M9 11L12 14L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M21 12V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                VibeCoding ToDo
+            </h1>
+            <p class="subtitle">오늘 할 일을 관리하세요</p>
+        </header>
+
+        <main class="app-main">
+            <!-- 입력 폼 -->
+            <form class="todo-form" id="todoForm" aria-label="할 일 추가 폼">
+                <div class="input-group">
+                    <label for="todoInput" class="sr-only">새로운 할 일 입력</label>
+                    <input 
+                        type="text" 
+                        id="todoInput" 
+                        class="todo-input" 
+                        placeholder="할 일을 입력하세요..." 
+                        aria-label="할 일 입력"
+                        autocomplete="off"
+                        required
+                    >
+                    <button 
+                        type="submit" 
+                        class="btn btn-primary" 
+                        aria-label="할 일 추가"
+                    >
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        추가
+                    </button>
+                </div>
+            </form>
+
+            <!-- 필터 버튼 -->
+            <div class="filter-group" role="tablist" aria-label="할 일 필터">
+                <button 
+                    class="filter-btn active" 
+                    data-filter="all"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="todoList"
+                >
+                    전체 <span class="count" id="countAll">0</span>
+                </button>
+                <button 
+                    class="filter-btn" 
+                    data-filter="active"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="todoList"
+                >
+                    미완료 <span class="count" id="countActive">0</span>
+                </button>
+                <button 
+                    class="filter-btn" 
+                    data-filter="completed"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="todoList"
+                >
+                    완료 <span class="count" id="countCompleted">0</span>
+                </button>
+            </div>
+
+            <!-- 할 일 목록 -->
+            <ul class="todo-list" id="todoList" role="tabpanel" aria-label="할 일 목록">
+                <!-- 동적으로 생성됨 -->
+            </ul>
+
+            <!-- 빈 상태 메시지 -->
+            <div class="empty-state" id="emptyState">
+                <svg class="empty-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M9 11L12 14L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M21 12V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <p class="empty-message">할 일이 없습니다</p>
+                <p class="empty-hint">위에서 새로운 할 일을 추가해보세요</p>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>&copy; 2025 VibeCoding. Powered by Docker & Nginx</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
